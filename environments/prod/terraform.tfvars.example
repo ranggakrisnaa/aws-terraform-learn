@@ -1,0 +1,27 @@
+# Production Environment Example
+# Copy this file to terraform.tfvars and customize
+
+aws_region = "ap-southeast-1"
+environment = "prod"
+
+# VPC Configuration
+vpc_cidr = "10.2.0.0/16"
+availability_zones = ["ap-southeast-1a", "ap-southeast-1b", "ap-southeast-1c"]
+
+# Subnet Configuration
+public_subnet_cidrs  = ["10.2.1.0/24", "10.2.2.0/24", "10.2.3.0/24"]
+private_subnet_cidrs = ["10.2.10.0/24", "10.2.11.0/24", "10.2.12.0/24"]
+
+# NAT Gateway (multiple untuk high availability)
+enable_nat_gateway = true
+single_nat_gateway = false
+
+# Security - WAJIB diisi dengan IP address spesifik untuk production!
+# Format: ["1.2.3.4/32", "5.6.7.8/32"]
+# Jangan gunakan 0.0.0.0/0 di production!
+allowed_ssh_cidrs = [] # UPDATE THIS!
+
+# EC2 Configuration (2 instances untuk high availability)
+create_ec2_instances = true
+ec2_key_name         = "" # REQUIRED!
+ec2_instance_type    = "t3.medium"
